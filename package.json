@@ -1,0 +1,12 @@
+{
+  "name": "ai-delivery",
+  "private": true,
+  "scripts": {
+    "dev:server": "pnpm --filter @ai-delivery/server dev",
+    "dev:customer": "pnpm --filter @ai-delivery/customer dev",
+    "dev:merchant": "pnpm --filter @ai-delivery/merchant dev"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": ["bcrypt", "esbuild", "sqlite3"]
+  }
+}
