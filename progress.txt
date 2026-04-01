@@ -72,3 +72,20 @@
 - `SHOW INDEXES FROM orders` 确认 6 个索引（含复合索引）
 - `SHOW INDEXES FROM reviews` 确认 orderId 唯一索引
 - 后端启动成功，sequelize.sync 无错误
+
+## 2026-04-01 - T4: 数据迁移与全流程验证
+
+### What was done:
+- 运行 seed 脚本成功：5 个商家 + 分类 + 菜品全部填充到 MySQL
+- 启动后端（port 3000）、客户端（port 5173）、商家端（port 5174）
+- Playwright MCP 测试客户端：登录成功 → 首页商家列表正常显示
+- Playwright MCP 测试商家端：登录成功（汉堡王 13800001111/123456）→ Dashboard 正常显示
+
+### Testing:
+- seed.ts 成功写入 MySQL
+- 客户端登录流程正常（手机号 + 验证码 1234）
+- 商家端登录流程正常（手机号 + 密码）
+- 截图保存：T4-customer-home-logged-in.png, T4-merchant-dashboard.png
+
+### Notes:
+- 阶段 1（基础设施）全部完成，MySQL 迁移成功

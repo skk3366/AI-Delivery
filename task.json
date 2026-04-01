@@ -60,7 +60,7 @@
             "用 Playwright MCP 测试商家端：登录 → 查看订单 → 接单",
             "验证 Socket.IO 实时推送正常"
           ],
-          "passes": false
+          "passes": true
         }
       ]
     },
