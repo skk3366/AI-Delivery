@@ -104,3 +104,17 @@
 - GET /api/users/profile（无 token）→ {"success":false,"code":401,"message":"未登录"}
 - GET /api/merchants/99999 → {"success":false,"code":404,"message":"商家不存在"}
 - 所有错误响应格式统一
+
+## 2026-04-01 - T6: 请求验证中间件
+
+### What was done:
+- 安装 zod
+- 创建 src/middleware/validate.ts 通用验证中间件（使用 safeParse）
+- 创建 src/schemas/index.ts 包含所有验证 schema：auth、order、user、review、merchant、payment
+- 为以下路由集成 validate：send-code、create-order、create-review、update-order-status
+- 验证失败返回 {success:false, code:400, message, errors:[{field, message}]}
+- validate 中间件会自动将 req.body 替换为 zod 解析后的数据（类型转换）
+
+### Testing:
+- {"phone":"abc"} → 400 + "手机号格式不正确"
+- 正常请求仍然通过

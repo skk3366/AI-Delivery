@@ -3,16 +3,15 @@ import { userAuth, AuthRequest } from '../middleware/auth.js';
 import { Order, OrderItem, Merchant } from '../models/index.js';
 import { success, fail } from '../utils/response.js';
 import { generateOrderNo } from '../utils/orderNo.js';
+import { validate } from '../middleware/validate.js';
+import { createOrderSchema } from '../schemas/index.js';
 
 const router = Router();
 router.use(userAuth);
 
 // POST /api/orders
-router.post('/', async (req: AuthRequest, res) => {
+router.post('/', validate(createOrderSchema), async (req: AuthRequest, res) => {
   const { merchantId, items, address, remark } = req.body;
-  if (!merchantId || !items?.length || !address) {
-    return fail(res, '参数不完整');
-  }
 
   const merchant = await Merchant.findByPk(merchantId);
   if (!merchant) return fail(res, '商家不存在');

@@ -2,13 +2,14 @@ import { Router } from 'express';
 import { userAuth, AuthRequest } from '../middleware/auth.js';
 import { Review, User, Merchant } from '../models/index.js';
 import { success, fail } from '../utils/response.js';
+import { validate } from '../middleware/validate.js';
+import { createReviewSchema } from '../schemas/index.js';
 
 const router = Router();
 
 // POST /api/reviews
-router.post('/', userAuth, async (req: AuthRequest, res) => {
+router.post('/', userAuth, validate(createReviewSchema), async (req: AuthRequest, res) => {
   const { orderId, merchantId, rating, content, images } = req.body;
-  if (!orderId || !merchantId || !rating) return fail(res, '参数不完整');
 
   const existing = await Review.findOne({ where: { orderId } });
   if (existing) return fail(res, '已评价');

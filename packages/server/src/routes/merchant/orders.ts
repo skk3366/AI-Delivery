@@ -3,6 +3,8 @@ import { merchantAuth, AuthRequest } from '../../middleware/auth.js';
 import { Order, OrderItem, User } from '../../models/index.js';
 import { success, fail } from '../../utils/response.js';
 import { getIO } from '../../config/socket.js';
+import { validate } from '../../middleware/validate.js';
+import { updateOrderStatusSchema } from '../../schemas/index.js';
 
 const ORDER_STATUS_FLOW: string[][] = [
   ['pending_payment', 'paid', 'accepted', 'preparing', 'delivering', 'completed'],
@@ -35,7 +37,7 @@ router.get('/', async (req: AuthRequest, res) => {
   success(res, { list: rows, total: count, page, limit });
 });
 
-router.put('/:id/status', async (req: AuthRequest, res) => {
+router.put('/:id/status', validate(updateOrderStatusSchema), async (req: AuthRequest, res) => {
   const order = await Order.findOne({
     where: { id: req.params.id, merchantId: req.merchant.id },
     include: [{ model: OrderItem, as: 'items' }],

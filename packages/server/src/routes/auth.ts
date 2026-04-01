@@ -4,15 +4,14 @@ import jwt from 'jsonwebtoken';
 import bcrypt from 'bcrypt';
 import { User, Merchant, SmsCode } from '../models/index.js';
 import { success, fail } from '../utils/response.js';
+import { validate } from '../middleware/validate.js';
+import { sendCodeSchema } from '../schemas/index.js';
 
 const router = Router();
 
 // POST /api/auth/send-code
-router.post('/send-code', async (req: Request, res: Response) => {
+router.post('/send-code', validate(sendCodeSchema), async (req: Request, res: Response) => {
   const { phone } = req.body;
-  if (!phone || !/^1\d{10}$/.test(phone)) {
-    return fail(res, '手机号格式不正确');
-  }
 
   const code = process.env.SMS_MODE === 'dev' ? '1234' : String(Math.floor(1000 + Math.random() * 9000));
 
