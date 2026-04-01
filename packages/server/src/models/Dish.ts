@@ -15,5 +15,14 @@ Dish.init(
     status: { type: DataTypes.STRING(10), defaultValue: 'on' },
     sortOrder: { type: DataTypes.INTEGER, defaultValue: 0 },
   },
-  { sequelize, modelName: 'Dish', tableName: 'dishes' }
+  {
+    sequelize,
+    modelName: 'Dish',
+    tableName: 'dishes',
+    indexes: [
+      { fields: ['merchantId'] },
+      { fields: ['categoryId'] },
+      { fields: ['merchantId', 'status'] },
+    ],
+  }
 );

@@ -9,5 +9,12 @@ Category.init(
     name: { type: DataTypes.STRING(50), allowNull: false },
     sortOrder: { type: DataTypes.INTEGER, defaultValue: 0 },
   },
-  { sequelize, modelName: 'Category', tableName: 'categories' }
+  {
+    sequelize,
+    modelName: 'Category',
+    tableName: 'categories',
+    indexes: [
+      { fields: ['merchantId'] },
+    ],
+  }
 );

@@ -51,3 +51,24 @@
 
 ### Notes:
 - ESM 的 static import 会在代码执行前运行，所以在 database.ts 中也加了 dotenv.config()
+
+## 2026-04-01 - T3: Sequelize 模型适配 MySQL
+
+### What was done:
+- 检查全部 8 个模型的 DataTypes，均兼容 MySQL
+- 为所有模型添加 indexes 配置：
+  - User: phone (unique)
+  - Merchant: category, status, rating
+  - Category: merchantId
+  - Dish: merchantId, categoryId, merchantId+status (复合索引)
+  - Order: orderNo (unique), userId, merchantId, status, userId+status, merchantId+status
+  - OrderItem: orderId, dishId
+  - Review: orderId (unique), userId, merchantId
+  - SmsCode: phone, expiresAt
+- 清理了字段定义和 indexes 中的重复唯一索引声明
+- 重置数据库后重新 sync，验证索引正确创建
+
+### Testing:
+- `SHOW INDEXES FROM orders` 确认 6 个索引（含复合索引）
+- `SHOW INDEXES FROM reviews` 确认 orderId 唯一索引
+- 后端启动成功，sequelize.sync 无错误

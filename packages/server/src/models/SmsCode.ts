@@ -9,5 +9,13 @@ SmsCode.init(
     code: { type: DataTypes.STRING(6), allowNull: false },
     expiresAt: { type: DataTypes.DATE, allowNull: false },
   },
-  { sequelize, modelName: 'SmsCode', tableName: 'sms_codes' }
+  {
+    sequelize,
+    modelName: 'SmsCode',
+    tableName: 'sms_codes',
+    indexes: [
+      { fields: ['phone'] },
+      { fields: ['expiresAt'] },
+    ],
+  }
 );

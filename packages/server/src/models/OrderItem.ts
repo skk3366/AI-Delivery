@@ -11,5 +11,13 @@ OrderItem.init(
     price: { type: DataTypes.DECIMAL(10, 2), allowNull: false },
     quantity: { type: DataTypes.INTEGER, allowNull: false },
   },
-  { sequelize, modelName: 'OrderItem', tableName: 'order_items' }
+  {
+    sequelize,
+    modelName: 'OrderItem',
+    tableName: 'order_items',
+    indexes: [
+      { fields: ['orderId'] },
+      { fields: ['dishId'] },
+    ],
+  }
 );

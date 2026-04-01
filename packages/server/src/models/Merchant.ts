@@ -20,5 +20,14 @@ Merchant.init(
     status: { type: DataTypes.STRING(10), defaultValue: 'open' },
     password: { type: DataTypes.STRING(255), allowNull: false },
   },
-  { sequelize, modelName: 'Merchant', tableName: 'merchants' }
+  {
+    sequelize,
+    modelName: 'Merchant',
+    tableName: 'merchants',
+    indexes: [
+      { fields: ['category'] },
+      { fields: ['status'] },
+      { fields: ['rating'] },
+    ],
+  }
 );

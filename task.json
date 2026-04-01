@@ -47,7 +47,7 @@
             "确保 sequelize.sync() 正确创建所有表",
             "验证表结构：describe 各表确认字段类型正确"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": 4,

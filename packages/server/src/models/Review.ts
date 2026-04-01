@@ -12,5 +12,14 @@ Review.init(
     content: { type: DataTypes.TEXT, defaultValue: '' },
     images: { type: DataTypes.JSON, defaultValue: [] },
   },
-  { sequelize, modelName: 'Review', tableName: 'reviews' }
+  {
+    sequelize,
+    modelName: 'Review',
+    tableName: 'reviews',
+    indexes: [
+      { fields: ['orderId'], unique: true },
+      { fields: ['userId'] },
+      { fields: ['merchantId'] },
+    ],
+  }
 );
