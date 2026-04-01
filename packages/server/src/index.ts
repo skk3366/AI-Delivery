@@ -1,16 +1,17 @@
 import express from 'express';
 import cors from 'cors';
+import helmet from 'helmet';
 import path from 'path';
 import { fileURLToPath } from 'url';
 import { createServer } from 'http';
-import dotenv from 'dotenv';
-dotenv.config();
+import { env } from './config/env.js';
 import { sequelize } from './config/database.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 import { setupSocket } from './config/socket.js';
 import { errorHandler } from './middleware/error.js';
+import { globalLimiter } from './middleware/rateLimit.js';
 import authRoutes from './routes/auth.js';
 import merchantPublicRoutes from './routes/merchants.js';
 import userRoutes from './routes/users.js';
@@ -20,9 +21,20 @@ import paymentRoutes from './routes/payment.js';
 import merchantRoutes from './routes/merchant/index.js';
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = env.PORT;
 
-app.use(cors());
+// Security headers
+app.use(helmet({ contentSecurityPolicy: false }));
+
+// CORS - allow only frontend origins
+app.use(cors({
+  origin: ['http://localhost:5173', 'http://localhost:5174'],
+  credentials: true,
+}));
+
+// Rate limiting
+app.use('/api/', globalLimiter);
+
 app.use(express.json());
 
 // Static files - uploaded images
@@ -57,6 +69,7 @@ async function start() {
     console.log('Models synced.');
     server.listen(PORT, () => {
       console.log(`Server running on http://localhost:${PORT}`);
+      console.log(`Environment: ${env.NODE_ENV}`);
     });
   } catch (err) {
     console.error('Startup failed:', err);

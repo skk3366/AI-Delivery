@@ -113,7 +113,7 @@
             "更新 .env.example 包含所有变量和说明",
             "将所有 process.env.XXX 引用改为从 env.ts 导入"
           ],
-          "passes": false
+          "passes": true
         }
       ]
     },
@@ -135,7 +135,7 @@
             "在 app.ts 中集成限流中间件",
             "测试：快速发送超过限制的请求，验证返回 429"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": 9,
@@ -167,7 +167,7 @@
             "在 app.ts 中集成 helmet",
             "验证：检查响应头包含安全头"
           ],
-          "passes": false
+          "passes": true
         }
       ]
     },

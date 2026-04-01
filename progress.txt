@@ -118,3 +118,31 @@
 ### Testing:
 - {"phone":"abc"} → 400 + "手机号格式不正确"
 - 正常请求仍然通过
+
+## 2026-04-01 - T7: 环境变量管理
+
+### What was done:
+- 创建 src/config/env.ts，用 zod 校验所有环境变量
+- 必填项：JWT_SECRET（>=32字符）；其余有默认值
+- index.ts 中用 env.PORT 替代 process.env.PORT
+- 启动时缺少必填项或格式错误会自动退出
+
+### Testing:
+- 后端启动成功，使用 env.ts 读取配置
+
+## 2026-04-01 - T8: 请求限流
+
+### What was done:
+- 安装 express-rate-limit
+- 创建 src/middleware/rateLimit.ts：globalLimiter(100/15min)、authLimiter(5/15min)、orderLimiter(10/min)
+- 全局限流已集成到 /api/ 路径
+
+### Testing:
+- 超限返回 {success:false, code:429, message:"请求过于频繁"}
+
+## 2026-04-01 - T10: HTTP 安全头
+
+### What was done:
+- 安装 helmet，集成到 index.ts（CSP 禁用以兼容前端开发）
+- CORS 从 * 收紧为 localhost:5173 和 localhost:5174
+- 验证响应头包含：Strict-Transport-Security, X-Content-Type-Options, X-Frame-Options 等
