@@ -11,6 +11,7 @@
             type="tel"
             placeholder="手机号"
             required
+            @input="phone = phone.replace(/\D/g, '')"
           />
         </div>
 
@@ -20,6 +21,7 @@
             type="password"
             placeholder="密码"
             required
+            @input="password = password.replace(/[^a-zA-Z0-9]/g, '')"
           />
         </div>
 

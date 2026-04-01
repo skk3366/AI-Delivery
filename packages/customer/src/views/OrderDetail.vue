@@ -26,11 +26,10 @@
         <span>¥{{ Number(order.totalAmount) + Number(order.deliveryFee) }}</span>
       </div>
     </div>
-    <div v-if="order.status === 'pending_payment'" class="actions">
-      <button class="btn-primary" @click="handlePay">去支付</button>
-    </div>
-    <div v-if="order.status === 'completed'" class="actions">
-      <router-link :to="`/review/${order.id}`" class="btn-primary">去评价</router-link>
+    <div class="actions">
+      <button v-if="order.status === 'pending_payment'" class="btn-primary" @click="handlePay">去支付</button>
+      <router-link v-if="order.status === 'completed'" :to="`/review/${order.id}`" class="btn-primary">去评价</router-link>
+      <router-link v-if="order.status !== 'pending_payment'" to="/orders" class="btn-back">返回订单列表</router-link>
     </div>
   </div>
 </template>
@@ -83,5 +82,6 @@ onMounted(async () => {
 .address-text { font-size: 14px; padding: 2px 0; }
 .detail-item { display: flex; justify-content: space-between; padding: 4px 0; font-size: 14px; }
 .detail-total { display: flex; justify-content: space-between; font-weight: 600; font-size: 16px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--border); }
-.actions { margin-top: 24px; }
+.actions { margin-top: 24px; display: flex; flex-direction: column; gap: 12px; }
+.btn-back { display: block; text-align: center; padding: 12px; border-radius: var(--radius); background: var(--bg); color: var(--text); font-size: 15px; }
 </style>

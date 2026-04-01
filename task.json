@@ -33,7 +33,7 @@
             "更新根 package.json 的 pnpm.onlyBuiltDependencies（移除 sqlite3）",
             "更新 PROGRESS.md"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": 3,

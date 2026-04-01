@@ -28,9 +28,13 @@ const form = reactive({
 
 async function handleSave() {
   if (!form.label || !form.detail || !form.phone) { alert('请填写完整'); return }
-  await manageAddress({ action: 'add', address: { ...form, id: Date.now().toString() } })
-  emit('save', { ...form })
-  emit('close')
+  try {
+    await manageAddress({ action: 'add', address: { ...form, id: Date.now().toString() } })
+    emit('save', { ...form })
+    emit('close')
+  } catch (e: any) {
+    alert(e.message || '保存失败')
+  }
 }
 </script>
 

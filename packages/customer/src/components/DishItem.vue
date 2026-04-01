@@ -1,5 +1,8 @@
 <template>
   <div class="dish-item">
+    <div v-if="dish.image" class="dish-img-wrap">
+      <img :src="dish.image" :alt="dish.name" class="dish-img" />
+    </div>
     <div class="dish-info">
       <div class="dish-name">{{ dish.name }}</div>
       <div class="dish-desc">{{ dish.description }}</div>
@@ -15,7 +18,7 @@
 
 <script setup lang="ts">
 defineProps<{
-  dish: { id: number; name: string; description: string; price: number }
+  dish: { id: number; name: string; description: string; price: number; image?: string }
   quantity: number
 }>()
 
@@ -33,8 +36,24 @@ defineEmits<{
   border-bottom: 1px solid var(--border);
 }
 
+.dish-img-wrap {
+  width: 72px;
+  height: 72px;
+  border-radius: 8px;
+  overflow: hidden;
+  flex-shrink: 0;
+  margin-right: 12px;
+}
+
+.dish-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
 .dish-info {
   flex: 1;
+  min-width: 0;
 }
 
 .dish-name {

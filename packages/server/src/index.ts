@@ -1,8 +1,14 @@
 import express from 'express';
 import cors from 'cors';
+import path from 'path';
+import { fileURLToPath } from 'url';
 import { createServer } from 'http';
 import dotenv from 'dotenv';
+dotenv.config();
 import { sequelize } from './config/database.js';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 import { setupSocket } from './config/socket.js';
 import { errorHandler } from './middleware/error.js';
 import authRoutes from './routes/auth.js';
@@ -13,13 +19,14 @@ import reviewRoutes from './routes/reviews.js';
 import paymentRoutes from './routes/payment.js';
 import merchantRoutes from './routes/merchant/index.js';
 
-dotenv.config();
-
 const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
 app.use(express.json());
+
+// Static files - uploaded images
+app.use('/uploads', express.static(path.join(__dirname, '..', 'uploads')));
 
 // Health check
 app.get('/api/health', (_req, res) => {

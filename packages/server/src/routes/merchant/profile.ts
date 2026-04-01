@@ -5,11 +5,11 @@ import { success, fail } from '../../utils/response.js';
 const router = Router();
 router.use(merchantAuth);
 
-router.get('/profile', (req: AuthRequest, res) => {
+router.get('/', (req: AuthRequest, res) => {
   success(res, req.merchant);
 });
 
-router.put('/profile', async (req: AuthRequest, res) => {
+router.put('/', async (req: AuthRequest, res) => {
   const { name, category, description, image, address, phone, openTime, closeTime, deliveryRange, minOrder, deliveryFee, status } = req.body;
   const updates: any = {};
   if (name !== undefined) updates.name = name;

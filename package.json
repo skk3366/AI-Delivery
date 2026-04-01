@@ -4,9 +4,10 @@
   "scripts": {
     "dev:server": "pnpm --filter @ai-delivery/server dev",
     "dev:customer": "pnpm --filter @ai-delivery/customer dev",
-    "dev:merchant": "pnpm --filter @ai-delivery/merchant dev"
+    "dev:merchant": "pnpm --filter @ai-delivery/merchant dev",
+    "start": "node start.js"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["bcrypt", "esbuild", "sqlite3"]
+    "onlyBuiltDependencies": ["bcrypt", "esbuild"]
   }
 }

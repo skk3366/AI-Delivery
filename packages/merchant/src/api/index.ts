@@ -23,21 +23,23 @@ request.interceptors.request.use(
 // Response interceptor
 request.interceptors.response.use(
   (response: AxiosResponse) => {
-    const { code, data } = response.data
+    const body = response.data
+    console.log('[API Response]', response.config.url, body)
 
-    if (code === 401) {
+    if (body.code === 401) {
       localStorage.removeItem('merchant_token')
       window.location.href = '/login'
-      return Promise.reject(response.data)
+      return Promise.reject(body)
     }
 
-    if (code !== 200) {
-      return Promise.reject(response.data)
+    if (body.code !== 200) {
+      return Promise.reject(body)
     }
 
-    return data.data
+    return body.data
   },
   (error) => {
+    console.log('[API Error]', error.config?.url, error.message)
     return Promise.reject(error)
   }
 )

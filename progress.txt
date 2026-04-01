@@ -33,3 +33,21 @@
 ### Notes:
 - MySQL 通过后台进程运行，需要手动启动：`E:\MySQL\bin\mysqld --defaults-file=E:\MySQL\my.ini --console`
 - root 密码为空，仅限开发环境使用
+
+## 2026-04-01 - T2: 项目依赖迁移 SQLite → MySQL
+
+### What was done:
+- 移除 sqlite3 依赖，安装 mysql2 ^3.12.0
+- 重写 database.ts：dialect 改为 mysql，配置连接池（min 2, max 10）
+- 更新 .env 添加 DB_HOST/DB_PORT/DB_USER/DB_PASSWORD/DB_NAME
+- 创建 .env.example 模板
+- 根 package.json onlyBuiltDependencies 移除 sqlite3
+- 修复 dotenv.config() 加载顺序问题（在 database.ts 中也调用）
+
+### Testing:
+- `pnpm install` 成功，mysql2 安装，sqlite3 移除
+- 后端启动成功：Database connected → Models synced → Server running
+- MySQL 中确认表已自动创建（sequelize.sync）
+
+### Notes:
+- ESM 的 static import 会在代码执行前运行，所以在 database.ts 中也加了 dotenv.config()
