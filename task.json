@@ -80,7 +80,7 @@
             "生产环境(NODE_ENV=production)不暴露堆栈信息",
             "在现有路由中替换 throw new Error 为 throw new AppError"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": 6,

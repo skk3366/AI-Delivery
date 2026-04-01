@@ -5,5 +5,5 @@ export function success(res: Response, data: any = null, message = 'success') {
 }
 
 export function fail(res: Response, message: string, code = 400) {
-  res.status(code).json({ code, message });
+  res.status(code).json({ success: false, code, message });
 }

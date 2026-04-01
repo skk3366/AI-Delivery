@@ -89,3 +89,18 @@
 
 ### Notes:
 - 阶段 1（基础设施）全部完成，MySQL 迁移成功
+
+## 2026-04-01 - T5: 全局错误处理重构
+
+### What was done:
+- 创建 src/utils/AppError.ts：含静态方法 badRequest/unauthorized/forbidden/notFound/conflict/tooManyRequests/internal
+- 重构 src/middleware/error.ts：处理 AppError、Sequelize 错误、JWT 错误、未知错误
+- 统一响应格式：{ success: false, code, message, errors? }
+- 生产环境不暴露堆栈，开发环境显示 stack
+- 更新 auth 中间件：用 next(AppError) 替代直接 res.status().json()
+- 更新 fail() 辅助函数：添加 success: false 字段
+
+### Testing:
+- GET /api/users/profile（无 token）→ {"success":false,"code":401,"message":"未登录"}
+- GET /api/merchants/99999 → {"success":false,"code":404,"message":"商家不存在"}
+- 所有错误响应格式统一
