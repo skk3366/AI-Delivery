@@ -18,7 +18,7 @@
             "验证 MySQL 服务正常运行",
             "验证可以通过命令行连接"
           ],
-          "passes": false
+          "passes": true
         },
         {
           "id": 2,

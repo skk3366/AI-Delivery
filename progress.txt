@@ -14,3 +14,22 @@
 - 项目用途：学习练手 / 作品集展示
 - MySQL 将安装到 E:\MySQL\
 - 技术选型：mysql2 + zod + express-rate-limit + helmet + swagger-ui-express + vitest
+
+## 2026-04-01 - T1: 安装 MySQL 8.0
+
+### What was done:
+- 下载 MySQL 8.0.42 社区版（ZIP 免安装版）
+- 解压到 E:\MySQL\
+- 创建配置文件 E:\MySQL\my.ini（utf8mb4, 256M buffer pool）
+- 初始化数据目录（--initialize-insecure，root 密码为空）
+- 创建数据库 ai_delivery 和 ai_delivery_test（utf8mb4 字符集）
+- MySQL bin 目录添加到用户 PATH
+- 验证 MySQL 8.0.42 正常运行
+
+### Testing:
+- `mysql -u root -e "SELECT VERSION()"` 返回 8.0.42
+- `SHOW DATABASES` 确认 ai_delivery 和 ai_delivery_test 存在
+
+### Notes:
+- MySQL 通过后台进程运行，需要手动启动：`E:\MySQL\bin\mysqld --defaults-file=E:\MySQL\my.ini --console`
+- root 密码为空，仅限开发环境使用
