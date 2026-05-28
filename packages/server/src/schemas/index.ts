@@ -15,6 +15,11 @@ export const merchantLoginSchema = z.object({
   password: z.string().min(6, '密码至少6位').max(50, '密码最多50位'),
 });
 
+export const adminLoginSchema = z.object({
+  username: z.string().min(1, '用户名不能为空').max(50),
+  password: z.string().min(6, '密码至少6位').max(50),
+});
+
 // ========== Orders ==========
 export const createOrderSchema = z.object({
   merchantId: z.number().int().positive('商家ID无效'),

@@ -3,3 +3,15 @@ dist/
 .env
 *.db
 data/
+
+# Sensitive / dev-only
+账户.txt
+progress.txt
+task.json
+PROGRESS.md
+CLAUDE.md
+启动项目.bat
+
+# OS
+.DS_Store
+Thumbs.db

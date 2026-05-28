@@ -35,7 +35,7 @@
           <tbody>
             <tr v-for="dish in category.dishes" :key="dish.id">
               <td>{{ dish.name }}</td>
-              <td>¥{{ dish.price.toFixed(2) }}</td>
+              <td>¥{{ Number(dish.price).toFixed(2) }}</td>
               <td>{{ dish.stock === -1 ? '不限' : dish.stock }}</td>
               <td>
                 <button

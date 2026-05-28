@@ -6,6 +6,8 @@ import { Order } from './Order.js';
 import { OrderItem } from './OrderItem.js';
 import { Review } from './Review.js';
 import { SmsCode } from './SmsCode.js';
+import { Admin } from './Admin.js';
+import { PlatformSetting } from './PlatformSetting.js';
 
 // Merchant -> Category -> Dish
 Merchant.hasMany(Category, { foreignKey: 'merchantId', as: 'categories' });
@@ -32,4 +34,4 @@ Review.belongsTo(User, { foreignKey: 'userId', as: 'user' });
 Review.belongsTo(Order, { foreignKey: 'orderId', as: 'order' });
 Review.belongsTo(Merchant, { foreignKey: 'merchantId', as: 'merchant' });
 
-export { User, Merchant, Category, Dish, Order, OrderItem, Review, SmsCode };
+export { User, Merchant, Category, Dish, Order, OrderItem, Review, SmsCode, Admin, PlatformSetting };

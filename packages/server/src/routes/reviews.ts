@@ -7,6 +7,30 @@ import { createReviewSchema } from '../schemas/index.js';
 
 const router = Router();
 
+/**
+ * @swagger
+ * /api/reviews:
+ *   post:
+ *     tags: [Review]
+ *     summary: 创建评价
+ *     security: [{ bearerAuth: [] }]
+ *     requestBody:
+ *       required: true
+ *       content:
+ *         application/json:
+ *           schema:
+ *             type: object
+ *             required: [orderId, merchantId, rating]
+ *             properties:
+ *               orderId: { type: integer }
+ *               merchantId: { type: integer }
+ *               rating: { type: number, minimum: 1, maximum: 5 }
+ *               content: { type: string }
+ *               images: { type: array, items: { type: string } }
+ *     responses:
+ *       200:
+ *         description: 评价成功
+ */
 // POST /api/reviews
 router.post('/', userAuth, validate(createReviewSchema), async (req: AuthRequest, res) => {
   const { orderId, merchantId, rating, content, images } = req.body;

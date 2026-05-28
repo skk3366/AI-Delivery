@@ -1,0 +1,13 @@
+[DIR] E:\AI-Delivery\packages\server\uploads
+[COUNT] 36 images
+
+[1/36] Generating...[OK] merchant-1.jpg
+[2/36] Generating...[OK] merchant-2.jpg
+[3/36] Generating...[OK] merchant-3.jpg
+[4/36] Generating...[OK] merchant-4.jpg
+[5/36] Generating...[OK] merchant-5.jpg
+[6/36] Generating...[OK] dish-1.jpg
+[7/36] Generating...[OK] dish-2.jpg
+[8/36] Generating...[OK] dish-3.jpg
+[9/36] Generating...[OK] dish-4.jpg
+[10/36] Generating...

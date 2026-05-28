@@ -5,6 +5,17 @@ import { success, fail } from '../utils/response.js';
 const router = Router();
 router.use(userAuth);
 
+/**
+ * @swagger
+ * /api/users/profile:
+ *   get:
+ *     tags: [User]
+ *     summary: 获取用户信息
+ *     security: [{ bearerAuth: [] }]
+ *     responses:
+ *       200:
+ *         description: 用户信息
+ */
 router.get('/profile', (req: AuthRequest, res) => {
   const { id, phone, nickname, avatar, addresses } = req.user!;
   success(res, { id, phone, nickname, avatar, addresses });

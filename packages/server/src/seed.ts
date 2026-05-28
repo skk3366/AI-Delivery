@@ -1,7 +1,7 @@
 import bcrypt from 'bcrypt';
 import dotenv from 'dotenv';
 import { sequelize } from './config/database.js';
-import { Merchant, Category, Dish } from './models/index.js';
+import { Merchant, Category, Dish, Admin } from './models/index.js';
 
 dotenv.config();
 
@@ -71,7 +71,7 @@ async function seed() {
       { category: '蔬菜豆制品', dishes: [
         { name: '冻豆腐', price: 12, description: '吸满汤汁', image: '/uploads/dish-24.jpg' },
         { name: '土豆片', price: 10, description: '薄切土豆', image: '/uploads/dish-25.jpg' },
-        { name: '金针菇', price: 12, description: '必点蔬菜', image: '/uploads/dish-25.jpg' },
+        { name: '金针菇', price: 12, description: '必点蔬菜', image: '/uploads/dish-26.jpg' },
       ]},
     ],
     '披萨星球': [
@@ -81,8 +81,8 @@ async function seed() {
         { name: '海鲜至尊披萨(9寸)', price: 78, description: '虾仁鱿鱼蟹柳', image: '/uploads/dish-28.jpg' },
       ]},
       { category: '意面', dishes: [
-        { name: '奶油培根意面', price: 32, description: '经典奶油培根', image: '/uploads/dish-27.jpg' },
-        { name: '番茄肉酱意面', price: 28, description: '意式肉酱', image: '/uploads/dish-28.jpg' },
+        { name: '奶油培根意面', price: 32, description: '经典奶油培根', image: '/uploads/dish-30.jpg' },
+        { name: '番茄肉酱意面', price: 28, description: '意式肉酱', image: '/uploads/dish-31.jpg' },
       ]},
     ],
   };
@@ -113,6 +113,19 @@ async function seed() {
   console.log('Seed complete! Created 5 merchants with menus.');
   console.log('Merchant login: phone=13800001111, password=123456');
   console.log('User login: any phone + code=1234');
+
+  // Seed admin account
+  const [admin] = await Admin.findOrCreate({
+    where: { username: 'admin' },
+    defaults: {
+      username: 'admin',
+      password: await bcrypt.hash('admin123', 10),
+      nickname: '超级管理员',
+      role: 'super_admin',
+      status: 'active',
+    },
+  });
+  console.log('Admin login: username=admin, password=admin123');
 }
 
 seed().then(() => process.exit(0));
